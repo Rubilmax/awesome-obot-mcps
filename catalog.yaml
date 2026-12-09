@@ -1,0 +1,115 @@
+- entryKey: nextcloud
+  name: Nextcloud
+  shortDescription: Search and read your Nextcloud files, calendars, and contacts.
+  description: |
+    Connect through MCP for Cloud. Enable the app in Nextcloud and grant **Read** access to the intended modules and users.
+
+    Register Obot as a self-hosted OAuth client in Nextcloud using Obot's `/oauth/mcp/callback` redirect. Enter the client ID under **Configure OAuth Credentials** in Obot. Each user signs in to their own Nextcloud account.
+
+    [MCP for Cloud setup](https://github.com/sintax-tech/mcp-for-nextcloud#self-hosted-harnesses-custom-redirect-uri)
+  repoURL: https://github.com/sintax-tech/mcp-for-nextcloud
+  serverUserType: singleUser
+  runtime: remote
+  remoteConfig:
+    urlTemplate: ${NEXTCLOUD_MCP_URL}
+    staticOAuthRequired: true
+  config:
+    - key: NEXTCLOUD_MCP_URL
+      name: Nextcloud MCP URL
+      description: Full MCP endpoint URL, such as https://nextcloud.example.com/index.php/apps/mcp/.
+      usage: interpolated
+      required: true
+
+- entryKey: trek
+  name: TREK
+  shortDescription: Read trips, itineraries, and saved places in TREK.
+  description: |
+    Connect to TREK's built-in MCP endpoint. Sign in through TREK OAuth and grant the read scopes you need, such as `trips:read` and `places:read`. A pre-registered client uses Obot's `/oauth/mcp/callback` redirect.
+
+    [TREK MCP setup](https://github.com/liketrek/TREK/wiki/MCP-Setup)
+  repoURL: https://github.com/liketrek/TREK
+  serverUserType: singleUser
+  runtime: remote
+  remoteConfig:
+    urlTemplate: ${TREK_MCP_URL}
+  config:
+    - key: TREK_MCP_URL
+      name: TREK MCP URL
+      description: Full MCP endpoint URL, such as https://trek.example.com/mcp.
+      usage: interpolated
+      required: true
+
+- entryKey: reactive-resume
+  name: Reactive Resume
+  shortDescription: List and read resumes from your Reactive Resume account.
+  description: |
+    Connect to Reactive Resume's built-in MCP endpoint. Create a read-only API key in **Settings → Developer**. Set the key to **Provided at connection** so each user can access their own resumes.
+
+    [Reactive Resume MCP setup](https://docs.rxresu.me/guides/using-the-mcp-server)
+  repoURL: https://github.com/reactive-resume/reactive-resume
+  serverUserType: singleUser
+  runtime: remote
+  remoteConfig:
+    urlTemplate: ${REACTIVE_RESUME_MCP_URL}
+  config:
+    - key: REACTIVE_RESUME_MCP_URL
+      name: Reactive Resume MCP URL
+      description: Full MCP endpoint URL, such as https://resume.example.com/mcp.
+      usage: interpolated
+      required: true
+    - key: x-api-key
+      name: Reactive Resume API key
+      description: Personal read-only key from Settings → Developer.
+      usage: header
+      required: true
+      sensitive: true
+
+- entryKey: beszel
+  name: Beszel
+  shortDescription: Read system health, resource usage, containers, and alerts.
+  description: |
+    Supply the hub URL and a PocketBase auth token for a Beszel user with the `readonly` role. Share the intended systems with that user. Writes are disabled and alerts belong to the connected account.
+
+    [Beszel MCP configuration](https://github.com/sapientsai/mcp-servers/tree/main/servers/beszel#configuration)
+  repoURL: https://github.com/sapientsai/mcp-servers/tree/main/servers/beszel
+  serverUserType: singleUser
+  runtime: npx
+  npxConfig:
+    package: beszel-mcp-server@0.2.0
+  config:
+    - key: BESZEL_URL
+      name: Beszel URL
+      description: Hub base URL, such as https://beszel.example.com.
+      usage: env
+      required: true
+    - key: BESZEL_TOKEN
+      name: Beszel token
+      description: PocketBase auth token for a read-only user.
+      usage: env
+      required: true
+      sensitive: true
+    - key: BESZEL_ENABLE_WRITES
+      name: Enable writes
+      usage: env
+      value: "false"
+
+- entryKey: matrix-synapse
+  name: Matrix Synapse
+  shortDescription: Search and read Matrix messages, including encrypted mautrix rooms.
+  description: |
+    Preconfigure the Matrix MCP HTTPS endpoint in the vMCP. Obot discovers its OAuth configuration. Each user signs in to their own Matrix account on the consent page. A Matrix recovery key lets the new device decrypt backed-up history.
+
+    In **Managed** tool setup, allow `status`, `list_rooms`, `get_room`, `read_messages`, `get_message_context`, and `search_messages` for read-only access through Obot. Direct OAuth clients can call all tools enabled on the server.
+
+    [Matrix MCP OAuth setup](https://github.com/Rubilmax/matrix-mcp#connecting-clients)
+  repoURL: https://github.com/Rubilmax/matrix-mcp
+  serverUserType: multiUser
+  runtime: remote
+  remoteConfig:
+    urlTemplate: ${MATRIX_MCP_URL}
+  config:
+    - key: MATRIX_MCP_URL
+      name: Matrix MCP URL
+      description: Full MCP endpoint URL, such as https://matrix.mcp.example.com/mcp.
+      usage: interpolated
+      required: true
