@@ -1,5 +1,6 @@
 - entryKey: nextcloud
   name: Nextcloud
+  icon: https://raw.githubusercontent.com/nextcloud/server/master/core/img/favicon-touch.png
   shortDescription: Search and read your Nextcloud files, calendars, and contacts.
   description: |
     Connect through MCP for Cloud. Enable the app in Nextcloud and grant **Read** access to the intended modules and users.
@@ -22,6 +23,7 @@
 
 - entryKey: trek
   name: TREK
+  icon: https://raw.githubusercontent.com/liketrek/TREK/main/docs/trek-icon.png
   shortDescription: Read trips, itineraries, and saved places in TREK.
   description: |
     Connect to TREK's built-in MCP endpoint. Sign in through TREK OAuth and grant the read scopes you need, such as `trips:read` and `places:read`. A pre-registered client uses Obot's `/oauth/mcp/callback` redirect.
@@ -41,6 +43,7 @@
 
 - entryKey: reactive-resume
   name: Reactive Resume
+  icon: https://raw.githubusercontent.com/reactive-resume/reactive-resume/main/apps/web/public/apple-touch-icon-180x180.png
   shortDescription: List and read resumes from your Reactive Resume account.
   description: |
     Connect to Reactive Resume's built-in MCP endpoint. Create a read-only API key in **Settings → Developer**. Set the key to **Provided at connection** so each user can access their own resumes.
@@ -66,6 +69,7 @@
 
 - entryKey: beszel
   name: Beszel
+  icon: https://raw.githubusercontent.com/henrygd/beszel/main/internal/site/public/static/icon.png
   shortDescription: Read system health, resource usage, containers, and alerts.
   description: |
     Supply the hub URL and a PocketBase auth token for a Beszel user with the `readonly` role. Share the intended systems with that user. Writes are disabled and alerts belong to the connected account.
@@ -95,6 +99,7 @@
 
 - entryKey: matrix-synapse
   name: Matrix Synapse
+  icon: https://raw.githubusercontent.com/element-hq/synapse/develop/docs/favicon.png
   shortDescription: Search and read Matrix messages, including encrypted mautrix rooms.
   description: |
     Preconfigure the Matrix MCP HTTPS endpoint in the vMCP. Obot discovers its OAuth configuration. Each user signs in to their own Matrix account on the consent page. A Matrix recovery key lets the new device decrypt backed-up history.
